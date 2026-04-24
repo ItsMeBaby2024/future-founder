@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Locale, UI_TEXT } from "@/data/i18n";
 import { Archetype, TraitVector, ARCHETYPES } from "@/data/archetypes";
 
@@ -96,6 +97,34 @@ export default function ResultPanel({
           <span className="text-lg tracking-widest opacity-70" style={{ color: primary.color }}>
             {primary.codename[locale]}
           </span>
+        </div>
+
+        {/* Hero Image */}
+        <div
+          className="flex justify-center mb-8 animate-fade-in-up"
+          style={{ animationDelay: "0.38s" }}
+        >
+          <div
+            className="relative w-64 h-80 md:w-72 md:h-96 rounded-lg overflow-hidden"
+            style={{
+              boxShadow: `0 0 30px ${primary.glowColor}, 0 0 60px ${primary.glowColor}`,
+              border: `1px solid ${primary.color}40`,
+            }}
+          >
+            <Image
+              src={`/hero-${primary.id}.png`}
+              alt={primary.name[locale]}
+              fill
+              className="object-cover"
+              priority
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background: `linear-gradient(to bottom, transparent 60%, ${primary.color}15 100%)`,
+              }}
+            />
+          </div>
         </div>
 
         {/* Tagline */}
@@ -305,23 +334,25 @@ function ArchetypeCodex({
                 boxShadow: `inset 0 0 20px ${arch.color}08, 0 0 15px ${arch.color}10`,
               }}
             >
-              <div className="flex items-start justify-between mb-3">
-                <div>
+              <div className="flex items-start gap-4 mb-3">
+                <div
+                  className="relative w-16 h-20 rounded-sm overflow-hidden flex-shrink-0"
+                  style={{ border: `1px solid ${arch.color}40` }}
+                >
+                  <Image
+                    src={`/hero-${arch.id}.png`}
+                    alt={arch.name[locale]}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+                <div className="flex-1">
                   <h3 className="text-lg font-bold" style={{ color: arch.color }}>
                     {arch.name[locale]}
                   </h3>
                   <span className="text-[10px] tracking-[0.2em] uppercase opacity-40">
                     {arch.codename[locale]}
                   </span>
-                </div>
-                <div
-                  className="w-8 h-8 rounded-sm flex items-center justify-center text-sm font-bold"
-                  style={{
-                    border: `1px solid ${arch.color}`,
-                    color: arch.color,
-                  }}
-                >
-                  {arch.name[locale][0]}
                 </div>
               </div>
 

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Locale, UI_TEXT } from "@/data/i18n";
-import { QUESTIONS } from "@/data/questions";
+import { getRandomQuestionSet, Question } from "@/data/questions";
 import { TraitVector } from "@/data/archetypes";
 import { accumulateTraits, emptyTraits } from "@/lib/resolver";
 
@@ -17,13 +17,14 @@ export default function QuestionWizard({
   onComplete,
   onToggleLocale,
 }: QuestionWizardProps) {
+  const [questions] = useState<Question[]>(() => getRandomQuestionSet());
   const [currentIndex, setCurrentIndex] = useState(0);
   const [traits, setTraits] = useState<TraitVector>(emptyTraits());
   const [isTransitioning, setIsTransitioning] = useState(false);
 
   const t = UI_TEXT.quiz;
-  const question = QUESTIONS[currentIndex];
-  const progress = ((currentIndex) / QUESTIONS.length) * 100;
+  const question = questions[currentIndex];
+  const progress = ((currentIndex) / questions.length) * 100;
 
   const handleChoice = (modifiers: Partial<TraitVector>) => {
     if (isTransitioning) return;
@@ -33,7 +34,7 @@ export default function QuestionWizard({
     setTraits(newTraits);
 
     setTimeout(() => {
-      if (currentIndex < QUESTIONS.length - 1) {
+      if (currentIndex < questions.length - 1) {
         setCurrentIndex((prev) => prev + 1);
         setIsTransitioning(false);
       } else {
@@ -66,7 +67,7 @@ export default function QuestionWizard({
             className="text-[10px] tracking-[0.2em] opacity-40"
             style={{ color: "var(--cyan)" }}
           >
-            {currentIndex + 1} / {QUESTIONS.length}
+            {currentIndex + 1} / {questions.length}
           </span>
         </div>
         <div className="progress-track">
